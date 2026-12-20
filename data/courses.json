@@ -54,31 +54,5 @@
       "Course outline (PDF)",
       "Course scheme (PDF)"
     ]
-  },
-  {
-    "id": "csi311",
-    "code": "CSI 311",
-    "name": "Operating Systems",
-    "level": "300 Level",
-    "semester": "First Semester",
-    "desc": "Processes, memory and operating systems.",
-    "outline": [
-      "OS concepts",
-      "Process management",
-      "Memory management"
-    ],
-    "scheme": [
-      "Weeks 1–3: OS fundamentals",
-      "Weeks 4–6: Processes",
-      "Weeks 7–9: Memory"
-    ],
-    "topics": [
-      "OS Fundamentals",
-      "Process Management",
-      "Memory Management"
-    ],
-    "materials": [
-      "Course outline (PDF)"
-    ]
   }
 ]
