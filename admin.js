@@ -304,14 +304,18 @@
     for (const input of $("#structuredFields").querySelectorAll("[data-field]")) {
       const key = input.dataset.field;
 
-      record[key] = input.dataset.kind === "lines"
-        ? input.value
-            .split(/\r?\n/)
-            .map(value => value.trim())
-            .filter(Boolean)
-        : input.type === "number"
-          ? (input.value === "" ? null : Number(input.value))
-          : input.value.trim();
+      if (currentCollection() === "courses" && key === "code") {
+        record[key] = input.value.trim().toUpperCase();
+      } else if (input.dataset.kind === "lines") {
+        record[key] = input.value
+          .split(/\r?\n/)
+          .map(value => value.trim())
+          .filter(Boolean);
+      } else if (input.type === "number") {
+        record[key] = input.value === "" ? null : Number(input.value);
+      } else {
+        record[key] = input.value.trim();
+      }
     }
 
     return record;
