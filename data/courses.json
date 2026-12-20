@@ -80,32 +80,5 @@
     "materials": [
       "Course outline (PDF)"
     ]
-  },
-  {
-    "id": "csi313",
-    "code": "CSI 313",
-    "name": "Software Engineering",
-    "level": "300 Level",
-    "semester": "Second Semester",
-    "desc": "Methods for designing and building software.",
-    "outline": [
-      "Software processes",
-      "Requirements and design",
-      "Testing and maintenance"
-    ],
-    "scheme": [
-      "Weeks 1–2: Processes",
-      "Weeks 3–5: Requirements",
-      "Weeks 6–9: Testing"
-    ],
-    "topics": [
-      "Software Processes",
-      "Requirements",
-      "Software Design"
-    ],
-    "materials": [
-      "Course outline (PDF)",
-      "Requirements template"
-    ]
   }
 ]
