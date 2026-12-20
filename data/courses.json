@@ -85,34 +85,6 @@
     ]
   },
   {
-    "id": "csi217",
-    "code": "CSI 217",
-    "name": "Web Technologies",
-    "level": "200 Level",
-    "semester": "Second Semester",
-    "desc": "The technologies behind the web.",
-    "outline": [
-      "Web architecture",
-      "HTML, CSS and JavaScript",
-      "HTTP and web services"
-    ],
-    "scheme": [
-      "Weeks 1–2: Web foundations",
-      "Weeks 3–5: Frontend",
-      "Weeks 6–8: HTTP and APIs"
-    ],
-    "topics": [
-      "How the Web Works",
-      "HTML and CSS",
-      "JavaScript",
-      "HTTP and APIs"
-    ],
-    "materials": [
-      "Course outline (PDF)",
-      "Practice materials"
-    ]
-  },
-  {
     "id": "csi311",
     "code": "CSI 311",
     "name": "Operating Systems",
