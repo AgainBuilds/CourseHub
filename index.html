@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8ff">
+  <meta name="description" content="Campus Correct — course resources, assignments, projects and student community support.">
+  <title>Campus Correct</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#home"><span class="logo" aria-hidden="true">▱</span>Campus Correct</a>
+  <span class="api-status" id="apiStatus" role="status" aria-live="polite">Connecting…</span>
+  <button class="menu" id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav id="nav" aria-label="Main navigation">
+    <a href="#home">Home</a><a href="#courses">Courses</a><a href="#assignments">Assignments</a><a href="#projects">Projects</a><a href="#questions">Questions</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div>
+      <p class="eyebrow">YOUR LEARNING SPACE</p>
+      <h1>Everything you need to <em>learn</em>, grow and build.</h1>
+      <p class="muted">Access course materials, explore opportunities, and get help — all in one place.</p>
+      <a class="btn" href="#courses">Explore courses →</a>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="cap">◆</div><div class="books"><i></i><i></i><i></i></div><b>✦</b></div>
+  </section>
+
+  <section class="quick" aria-label="Quick links">
+    <a href="#courses"><strong>▣</strong><span>Courses<small>Outlines, schemes & topics</small></span></a>
+    <a href="#assignments"><strong>▤</strong><span>Assignments<small>Deadlines and tasks</small></span></a>
+    <a href="#projects"><strong>▰</strong><span>Projects<small>Ideas and opportunities</small></span></a>
+    <a href="#ask"><strong>•••</strong><span>Ask questions<small>Get help from others</small></span></a>
+  </section>
+
+  <div class="layout">
+    <section class="panel" id="courses">
+      <div class="heading"><div><p class="eyebrow">LEARNING LIBRARY</p><h2>Explore courses</h2><p class="muted">Find a course and open its topics and materials.</p></div></div>
+      <div class="filters">
+        <select id="level" aria-label="Filter by level"><option value="all">All levels</option><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option></select>
+        <select id="semester" aria-label="Filter by semester"><option value="all">All semesters</option><option>First Semester</option><option>Second Semester</option></select>
+        <input id="courseSearch" placeholder="Search courses…" aria-label="Search courses">
+      </div>
+      <div class="course-grid" id="courseGrid" aria-live="polite"></div>
+      <p class="empty" id="courseEmpty" hidden>No matching courses found.</p>
+    </section>
+
+    <section class="panel" id="assignments">
+      <p class="eyebrow">KEEP ON TRACK</p><h2>Assignments</h2><p class="muted">Important tasks and class activities.</p>
+      <div id="assignmentList" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="projects">
+      <p class="eyebrow">BUILD YOUR EXPERIENCE</p><h2>Projects & opportunities</h2>
+      <div class="project-grid" id="projectGrid" aria-live="polite"></div>
+      <p class="empty" id="projectEmpty" hidden>No projects have been added yet.</p>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <p class="eyebrow">USEFUL LINKS</p><h2>Resources</h2>
+        <a class="resource" href="#uploads">Course materials & downloads →</a>
+        <a class="resource" href="#recommendations">Learning recommendations →</a>
+        <a class="resource" href="#contributors">Community contributors →</a>
+        <a class="resource" href="#faq">Frequently asked questions →</a>
+      </section>
+      <section class="promo"><h3>Have a question?</h3><p>Ask about a course, topic or assignment.</p><a class="btn small" href="#ask">Ask a question →</a></section>
+    </aside>
+  </div>
+
+  <section class="panel section" id="ask">
+    <div class="ask-copy"><p class="eyebrow">COMMUNITY HELP</p><h2>Ask a question</h2><p class="muted">Stuck on a topic? Share your question so it can be discussed and answered.</p><p class="note">✦ Be clear, include the course or topic, and avoid sharing private information.</p></div>
+    <form id="questionForm">
+      <label>Question title *<input name="title" required maxlength="100" placeholder="e.g. How does binary search work?"></label>
+      <label>Course *<select name="course" id="questionCourse" required><option value="">Choose a course</option></select></label>
+      <label>Your name <small>(optional)</small><input name="author" maxlength="40" placeholder="Display name or leave blank"></label>
+      <label class="wide">Question details *<textarea name="body" rows="5" required maxlength="1500" placeholder="Explain what you're trying to understand…"></textarea></label>
+      <div class="form-foot wide"><small>Your question will be shared with other visitors.</small><button class="btn" id="questionSubmit" type="submit">Send question →</button></div>
+      <p id="feedback" class="feedback wide" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="panel section" id="questions">
+    <p class="eyebrow">LEARN TOGETHER</p><h2>Community questions</h2><p class="muted">Browse questions submitted by students.</p>
+    <div class="filters"><input id="questionSearch" placeholder="Search questions…" aria-label="Search questions"><select id="questionFilter" aria-label="Filter questions by course"><option value="all">All courses</option></select></div>
+    <div id="questionList" aria-live="polite"></div><p class="empty" id="questionEmpty" hidden>No questions found yet.</p>
+  </section>
+
+  <section class="panel section" id="uploads">
+    <p class="eyebrow">SHARED LEARNING MATERIALS</p><h2>Course materials & downloads</h2><p class="muted">Files and learning resources shared by the Campus Correct admin.</p>
+    <div class="resource-grid" id="uploadList" aria-live="polite"></div><p class="empty" id="uploadEmpty" hidden>No files have been uploaded yet.</p>
+  </section>
+
+  <section class="panel section" id="recommendations">
+    <p class="eyebrow">KEEP LEARNING</p><h2>Learning recommendations</h2><p class="muted">Useful links, tools and learning paths selected for students.</p>
+    <div class="resource-grid" id="recommendationList" aria-live="polite"></div><p class="empty" id="recommendationEmpty" hidden>No recommendations have been added yet.</p>
+  </section>
+
+  <section class="panel section" id="contributors">
+    <p class="eyebrow">BUILT BY THE COMMUNITY</p><h2>Contributors</h2><p class="muted">Students and community members who help improve the learning space.</p>
+    <div class="contributor-grid" id="contributorList" aria-live="polite"></div><p class="empty" id="contributorEmpty" hidden>Contributor profiles will appear here when added.</p>
+  </section>
+
+  <section class="panel section" id="faq">
+    <p class="eyebrow">QUICK HELP</p><h2>Frequently asked questions</h2>
+    <details><summary>Do I need to create an account?</summary><p>No. Students can browse available resources without registering or logging in.</p></details>
+    <details><summary>How do I find a course?</summary><p>Use the course search and filters to find a course, then open it to explore the outline, scheme and topics.</p></details>
+    <details><summary>How do I ask a question?</summary><p>Complete the question form, choose the relevant course and submit a clear explanation.</p></details>
+  </section>
+</main>
+<footer><a class="brand" href="#home"><span class="logo" aria-hidden="true">▱</span>Campus Correct</a><span>Learn. Explore. Excel.</span><small>© <span id="year"></span> Campus Correct</small><a href="/admin">Admin</a><a href="#home">Back to top ↑</a></footer>
+<script src="app.js" defer></script>
+</body>
+</html>
