@@ -26,33 +26,5 @@
       "Course outline (PDF)",
       "SQL practice sheet"
     ]
-  },
-  {
-    "id": "csi215",
-    "code": "CSI 215",
-    "name": "Computer Networks",
-    "level": "200 Level",
-    "semester": "Second Semester",
-    "desc": "Network communication and protocols.",
-    "outline": [
-      "Network fundamentals",
-      "Network models",
-      "Routing and protocols"
-    ],
-    "scheme": [
-      "Weeks 1–2: Foundations",
-      "Weeks 3–5: OSI and TCP/IP",
-      "Weeks 6–8: Routing"
-    ],
-    "topics": [
-      "Network Fundamentals",
-      "OSI Model",
-      "IP Addressing",
-      "Routing"
-    ],
-    "materials": [
-      "Course outline (PDF)",
-      "Course scheme (PDF)"
-    ]
   }
 ]
