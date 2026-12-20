@@ -1,34 +1,5 @@
 [
   {
-    "id": "csi211",
-    "code": "CSI 211",
-    "name": "Data Structures",
-    "level": "200 Level",
-    "semester": "First Semester",
-    "desc": "Organizing, storing and processing data.",
-    "outline": [
-      "Introduction to data structures",
-      "Algorithm analysis",
-      "Linear and non-linear structures"
-    ],
-    "scheme": [
-      "Weeks 1–2: Introduction",
-      "Weeks 3–5: Arrays, stacks and queues",
-      "Weeks 6–8: Linked lists and trees"
-    ],
-    "topics": [
-      "Introduction to Data Structures",
-      "Arrays and Strings",
-      "Stacks and Queues",
-      "Linked Lists"
-    ],
-    "materials": [
-      "Course outline (PDF)",
-      "Course scheme (PDF)",
-      "Lecture notes"
-    ]
-  },
-  {
     "id": "csi213",
     "code": "CSI 213",
     "name": "Database Systems",
