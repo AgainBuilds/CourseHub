@@ -451,7 +451,8 @@
     $("#saveButton").disabled = !record || currentCollection() === "uploads";
     $("#deleteButton").disabled = !record || creating;
 
-    renderStructuredFields(record || {});
+    if (record) renderStructuredFields(record);
+    else $("#structuredFields").innerHTML = '<p class="muted">Tap “+ New” or pick an item to edit.</p>';
 
     if (record && !creating && currentCollection() !== "uploads") {
       updatePreview();
@@ -472,6 +473,7 @@
 
     if (record) {
       setEditor(record, false);
+      showEditor();
     }
   }
 
@@ -699,7 +701,28 @@
     }
 
     setEditor(blankRecord(collection), true);
+    showEditor();
   });
+
+  // one-tap shortcuts for phones
+  function showEditor() {
+    $(".editor-panel").scrollIntoView({ behavior: "smooth" });
+  }
+
+  async function quick(collection, extra) {
+    $("#collectionSelect").value = collection;
+    await loadCollection();
+    if (extra) {
+      setEditor({ ...blankRecord(collection), ...extra }, true);
+      showEditor();
+    } else {
+      $(".records-panel").scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  $("#addTest").addEventListener("click", () => quick("assignments", {}));
+  $("#addAnime").addEventListener("click", () => quick("recommendations", { category: "Anime" }));
+  $("#editProjects").addEventListener("click", () => quick("projects"));
 
   $("#saveButton").addEventListener("click", saveRecord);
   $("#deleteButton").addEventListener("click", deleteRecord);
