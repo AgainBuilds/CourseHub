@@ -1,119 +1,207 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f8f8ff">
-  <meta name="description" content="Campus Correct — course resources, assignments, projects and student community support.">
-  <title>Campus Correct</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Campus Correct</title>
+<meta name="description" content="Campus Correct: course resources, assignments, downloads and student questions.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf7f1;--card:#fffdf9;--ink:#20241f;--ink2:#5b6157;--line:#e4ddd0;--brand:#1f5c3d;--soft:#e7efe6;--amber:#9a6416;--asoft:#f6ecd9;--skel:#efe9dc;--boing:cubic-bezier(.34,1.7,.5,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#161a16;--card:#1f241f;--ink:#f0ede4;--ink2:#b3b9ae;--line:#333a32;--brand:#85c9a1;--soft:#253529;--amber:#e3ad57;--asoft:#35301f;--skel:#2a302a}}
+:root[data-theme="dark"]{--paper:#161a16;--card:#1f241f;--ink:#f0ede4;--ink2:#b3b9ae;--line:#333a32;--brand:#85c9a1;--soft:#253529;--amber:#e3ad57;--asoft:#35301f;--skel:#2a302a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(120px + env(safe-area-inset-top,0px))}
+body{font:400 16px/1.55 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.12}
+h1{font-size:clamp(2.4rem,7vw,3.9rem)}h2{font-size:2rem;margin-bottom:.6rem}
+h3,b{font-weight:500}a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+p,small{color:var(--ink2)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:11}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:500}
+.mark{width:28px;height:28px;border-radius:8px;background:#1f5c3d;color:#fff;display:grid;place-items:center;font-size:.8rem}
+.status{margin-left:auto;font-size:.78rem}
+nav{display:flex;gap:6px;width:100%;justify-content:space-between}
+nav a,.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.3rem .7rem;font-size:.82rem}
+.chip{background:var(--soft);color:var(--brand);border:0;font-size:.72rem}
+.hero{text-align:center;border:0}
+.hero em{color:var(--brand)}.hero p{max-width:46ch;margin:1rem auto 1.6rem}
+.btn{display:inline-flex;gap:8px;align-items:center;background:#1f5c3d;color:#fff;border:0;border-radius:99px;padding:.75rem 1.4rem;font:500 .95rem "Hanken Grotesk",sans-serif;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:1.4rem;text-align:left}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem}
+.card h3{margin:.4rem 0 .2rem}
+.due{background:var(--asoft)}.due .when,.date{color:var(--amber);font-size:.85rem;font-weight:500;display:block}
+.row{padding:1rem 0;border-bottom:1px solid var(--line)}
+input,select,textarea{width:100%;font:inherit;padding:.6rem .75rem;margin-bottom:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:1rem 0}summary{cursor:pointer;font-weight:500}
+footer{padding:40px 20px;text-align:center;border-top:1px solid var(--line)}
+.skel{height:100px;border-radius:14px;background:linear-gradient(90deg,var(--skel) 25%,var(--card) 50%,var(--skel) 75%) 0 0/200% 100%;animation:shim 1.2s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+#loader{position:fixed;inset:0;z-index:100;background:var(--paper);display:grid;place-content:center;justify-items:center;gap:22px;transition:.35s;animation:bail 0s 6s forwards}
+#loader.done{opacity:0;visibility:hidden}@keyframes bail{to{visibility:hidden}}
+#loader .mark{width:72px;height:72px;border-radius:20px;font-size:1.8rem;animation:jump .8s infinite}
+#loader div{display:flex;gap:7px}
+#loader i{width:10px;height:10px;border-radius:50%;background:var(--amber);animation:dot .45s infinite alternate}
+#loader i:nth-child(2){animation-delay:.15s}#loader i:nth-child(3){animation-delay:.3s}
+@keyframes jump{0%,100%{transform:scale(1.18,.82)}50%{transform:translateY(-46px) rotate(8deg)}}
+@keyframes dot{to{transform:translateY(-11px)}}
+@keyframes pop{0%{opacity:0;transform:translateY(34px) scale(.85)}60%{opacity:1;transform:translateY(-8px) scale(1.03)}80%{transform:translateY(3px)}}
+.pop{animation:pop .7s ease-out backwards;animation-delay:calc(var(--i,0)*.1s)}
+.card,.btn,nav a{transition:translate .35s var(--boing),scale .35s var(--boing),rotate .35s var(--boing)}
+.card:hover{translate:0 -7px;rotate:-1.2deg}.card:active{scale:.95}
+.btn:hover{scale:1.06}.btn:active,nav a:active{scale:.9}
+.arr{display:inline-block;animation:nudge 1.4s infinite}
+@keyframes nudge{75%{translate:7px}}
+#peek .card{animation:bob 3s ease-in-out infinite;animation-delay:calc(var(--i)*-1s)}
+@keyframes bob{50%{translate:0 -9px}}
+.soon{display:inline-block;animation:buzz 2.4s infinite}
+@keyframes buzz{84%,92%{rotate:-5deg}88%,96%{rotate:5deg}}
+.brand:active .mark,.brand:hover .mark{animation:wiggle .6s}
+@keyframes wiggle{25%{rotate:-18deg}50%{rotate:14deg}75%{rotate:-8deg}}
+details[open] p{animation:pop .5s}
+.confetti{position:fixed;width:8px;height:12px;pointer-events:none;z-index:101}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#loader{display:none}}
+ul{padding-left:20px}[hidden]{display:none}
+</style>
 </head>
 <body>
-<header class="header">
-  <a class="brand" href="#home"><span class="logo" aria-hidden="true">▱</span>Campus Correct</a>
-  <span class="api-status" id="apiStatus" role="status" aria-live="polite">Connecting…</span>
-  <button class="menu" id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <nav id="nav" aria-label="Main navigation">
-    <a href="#home">Home</a><a href="#courses">Courses</a><a href="#assignments">Assignments</a><a href="#projects">Projects</a><a href="#questions">Questions</a>
-  </nav>
-</header>
+<div id="loader" aria-hidden="true"><span class="mark">CC</span><div><i></i><i></i><i></i></div></div>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><span class="mark">CC</span>Campus Correct</a>
+<span class="status" id="status" role="status">Connecting…</span>
+<nav><a href="#courses">Courses</a><a href="#tests">Tests</a><a href="#uploads">Files</a><a href="#anime">Anime</a><a href="#ask">Ask</a></nav>
+</div></header>
 <main>
-  <section class="hero" id="home">
-    <div>
-      <p class="eyebrow">YOUR LEARNING SPACE</p>
-      <h1>Everything you need to <em>learn</em>, grow and build.</h1>
-      <p class="muted">Access course materials, explore opportunities, and get help — all in one place.</p>
-      <a class="btn" href="#courses">Explore courses →</a>
-    </div>
-    <div class="hero-art" aria-hidden="true"><div class="cap">◆</div><div class="books"><i></i><i></i><i></i></div><b>✦</b></div>
-  </section>
-
-  <section class="quick" aria-label="Quick links">
-    <a href="#courses"><strong>▣</strong><span>Courses<small>Outlines, schemes & topics</small></span></a>
-    <a href="#assignments"><strong>▤</strong><span>Assignments<small>Deadlines and tasks</small></span></a>
-    <a href="#projects"><strong>▰</strong><span>Projects<small>Ideas and opportunities</small></span></a>
-    <a href="#ask"><strong>•••</strong><span>Ask questions<small>Get help from others</small></span></a>
-  </section>
-
-  <div class="layout">
-    <section class="panel" id="courses">
-      <div class="heading"><div><p class="eyebrow">LEARNING LIBRARY</p><h2>Explore courses</h2><p class="muted">Find a course and open its topics and materials.</p></div></div>
-      <div class="filters">
-        <select id="level" aria-label="Filter by level"><option value="all">All levels</option><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option></select>
-        <select id="semester" aria-label="Filter by semester"><option value="all">All semesters</option><option>First Semester</option><option>Second Semester</option></select>
-        <input id="courseSearch" placeholder="Search courses…" aria-label="Search courses">
-      </div>
-      <div class="course-grid" id="courseGrid" aria-live="polite"></div>
-      <p class="empty" id="courseEmpty" hidden>No matching courses found.</p>
-    </section>
-
-    <section class="panel" id="assignments">
-      <p class="eyebrow">KEEP ON TRACK</p><h2>Assignments</h2><p class="muted">Important tasks and class activities.</p>
-      <div id="assignmentList" aria-live="polite"></div>
-    </section>
-
-    <section class="panel" id="projects">
-      <p class="eyebrow">BUILD YOUR EXPERIENCE</p><h2>Projects & opportunities</h2>
-      <div class="project-grid" id="projectGrid" aria-live="polite"></div>
-      <p class="empty" id="projectEmpty" hidden>No projects have been added yet.</p>
-    </section>
-
-    <aside class="side">
-      <section class="panel">
-        <p class="eyebrow">USEFUL LINKS</p><h2>Resources</h2>
-        <a class="resource" href="#uploads">Course materials & downloads →</a>
-        <a class="resource" href="#recommendations">Learning recommendations →</a>
-        <a class="resource" href="#contributors">Community contributors →</a>
-        <a class="resource" href="#faq">Frequently asked questions →</a>
-      </section>
-      <section class="promo"><h3>Have a question?</h3><p>Ask about a course, topic or assignment.</p><a class="btn small" href="#ask">Ask a question →</a></section>
-    </aside>
-  </div>
-
-  <section class="panel section" id="ask">
-    <div class="ask-copy"><p class="eyebrow">COMMUNITY HELP</p><h2>Ask a question</h2><p class="muted">Stuck on a topic? Share your question so it can be discussed and answered.</p><p class="note">✦ Be clear, include the course or topic, and avoid sharing private information.</p></div>
-    <form id="questionForm">
-      <label>Question title *<input name="title" required maxlength="100" placeholder="e.g. How does binary search work?"></label>
-      <label>Course *<select name="course" id="questionCourse" required><option value="">Choose a course</option></select></label>
-      <label>Your name <small>(optional)</small><input name="author" maxlength="40" placeholder="Display name or leave blank"></label>
-      <label class="wide">Question details *<textarea name="body" rows="5" required maxlength="1500" placeholder="Explain what you're trying to understand…"></textarea></label>
-      <div class="form-foot wide"><small>Your question will be shared with other visitors.</small><button class="btn" id="questionSubmit" type="submit">Send question →</button></div>
-      <p id="feedback" class="feedback wide" role="status" aria-live="polite"></p>
-    </form>
-  </section>
-
-  <section class="panel section" id="questions">
-    <p class="eyebrow">LEARN TOGETHER</p><h2>Community questions</h2><p class="muted">Browse questions submitted by students.</p>
-    <div class="filters"><input id="questionSearch" placeholder="Search questions…" aria-label="Search questions"><select id="questionFilter" aria-label="Filter questions by course"><option value="all">All courses</option></select></div>
-    <div id="questionList" aria-live="polite"></div><p class="empty" id="questionEmpty" hidden>No questions found yet.</p>
-  </section>
-
-  <section class="panel section" id="uploads">
-    <p class="eyebrow">SHARED LEARNING MATERIALS</p><h2>Course materials & downloads</h2><p class="muted">Files and learning resources shared by the Campus Correct admin.</p>
-    <div class="resource-grid" id="uploadList" aria-live="polite"></div><p class="empty" id="uploadEmpty" hidden>No files have been uploaded yet.</p>
-  </section>
-
-  <section class="panel section" id="recommendations">
-    <p class="eyebrow">KEEP LEARNING</p><h2>Learning recommendations</h2><p class="muted">Useful links, tools and learning paths selected for students.</p>
-    <div class="resource-grid" id="recommendationList" aria-live="polite"></div><p class="empty" id="recommendationEmpty" hidden>No recommendations have been added yet.</p>
-  </section>
-
-  <section class="panel section" id="contributors">
-    <p class="eyebrow">BUILT BY THE COMMUNITY</p><h2>Contributors</h2><p class="muted">Students and community members who help improve the learning space.</p>
-    <div class="contributor-grid" id="contributorList" aria-live="polite"></div><p class="empty" id="contributorEmpty" hidden>Contributor profiles will appear here when added.</p>
-  </section>
-
-  <section class="panel section" id="faq">
-    <p class="eyebrow">QUICK HELP</p><h2>Frequently asked questions</h2>
-    <details><summary>Do I need to create an account?</summary><p>No. Students can browse available resources without registering or logging in.</p></details>
-    <details><summary>How do I find a course?</summary><p>Use the course search and filters to find a course, then open it to explore the outline, scheme and topics.</p></details>
-    <details><summary>How do I ask a question?</summary><p>Complete the question form, choose the relevant course and submit a clear explanation.</p></details>
-  </section>
+<section class="hero" id="top"><div class="wrap">
+<p>For 200 level CSI students, by students</p>
+<h1>Course notes, test dates and answers, <em>in one calm place</em>.</h1>
+<p>Browse outlines and materials, see when your next test is, and ask the questions you were too shy to raise in class.</p>
+<a class="btn" href="#courses">Browse courses <span class="arr">→</span></a>
+<div class="grid" id="peek"><div class="skel"></div></div>
+</div></section>
+<section id="tests"><div class="wrap"><h2>Tests</h2><div class="grid" id="testList"><div class="skel"></div></div></div></section>
+<section id="courses"><div class="wrap"><h2>Courses</h2><p>Tap a course for its outline and materials.</p><br>
+<div id="detail"></div>
+<input id="search" placeholder="Search courses…" aria-label="Search courses">
+<div class="grid" id="courseGrid"><div class="skel"></div></div></div></section>
+<section id="projects"><div class="wrap"><h2>Projects &amp; opportunities</h2><div class="grid" id="projectGrid"><div class="skel"></div></div></div></section>
+<section id="uploads"><div class="wrap"><h2>Downloads</h2><div class="grid" id="uploadGrid"><div class="skel"></div></div></div></section>
+<section id="learn"><div class="wrap"><h2>Learning recommendations</h2><div class="grid" id="learnGrid"></div></div></section>
+<section id="anime"><div class="wrap"><h2>Anime for your break</h2><div class="grid" id="animeGrid"></div></div></section>
+<section id="ask"><div class="wrap"><h2>Ask a question</h2><p>Your question is shared with other visitors.</p><br>
+<form id="form">
+<input name="title" required minlength="3" maxlength="100" placeholder="Question title" aria-label="Question title">
+<select name="course" id="qcourse" required aria-label="Course"></select>
+<input name="author" maxlength="40" placeholder="Your name (optional)" aria-label="Your name">
+<textarea name="body" rows="4" required minlength="5" maxlength="1500" placeholder="Explain what you’re trying to understand…" aria-label="Question details"></textarea>
+<button class="btn" id="send">Post question</button>
+<p id="feedback" role="status"></p>
+</form><br><h2>Recent questions</h2>
+<input id="qsearch" placeholder="Search questions…" aria-label="Search questions">
+<div id="qlist"><div class="skel"></div></div></div></section>
+<section id="contributors"><div class="wrap"><h2>Contributors</h2><div class="grid" id="peopleGrid"></div></div></section>
+<section><div class="wrap"><h2>Common questions</h2>
+<details open><summary>Do I need an account?</summary><p>No. You can browse and ask without signing in.</p></details>
+<details><summary>How do I find my course?</summary><p>Search by course code or name.</p></details>
+</div></section>
 </main>
-<footer><a class="brand" href="#home"><span class="logo" aria-hidden="true">▱</span>Campus Correct</a><span>Learn. Explore. Excel.</span><small>© <span id="year"></span> Campus Correct</small><a href="/admin">Admin</a><a href="#home">Back to top ↑</a></footer>
-<script src="app.js" defer></script>
+<footer><b>Campus Correct</b><p>Learn. Explore. Excel.</p><a href="/admin">Admin</a> · <a href="#top">Back to top ↑</a></footer>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const link=(u,text)=>/^(https?:\/\/|\/(?![\/\\]))/i.test(u||"")?`<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${text} →</a>`:"";
+const names=["courses","assignments","projects","questions","recommendations","contributors","uploads"];
+const data=Object.fromEntries(names.map(n=>[n,[]]));
+const anime=[["Dr. Stone","A science genius rebuilds civilisation from scratch."],["Assassination Classroom","A strange teacher turns a written-off class around."],["Steins;Gate","Lab friends stumble into time travel. Slow start, big payoff."],["Haikyu!!","Practice, losing, and getting better anyway."]].map(a=>({title:a[0],description:a[1]}));
+const card=(i,html,cls="")=>`<div class="card pop ${cls}" style="--i:${i%6}">${html}</div>`;
+const fill=(id,list,view,none)=>$(id).innerHTML=list.map(view).join("")||`<p>${none}</p>`;
+const day=v=>new Date(String(v).length===10?v+"T00:00":v);
+const daysLeft=v=>Math.round((day(v).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5);
+const date=v=>v&&!isNaN(day(v))?day(v).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}):"";
+
+async function api(path,options){
+ const r=await fetch(path,options),j=await r.json().catch(()=>null);
+ if(!r.ok)throw Error(typeof j?.detail==="string"?j.detail:"Check your details and try again.");
+ return j;
+}
+function drawCourses(){
+ const q=$("#search").value.trim().toLowerCase();
+ fill("#courseGrid",data.courses.filter(c=>`${c.code} ${c.name} ${c.desc}`.toLowerCase().includes(q)),
+ (c,i)=>`<a class="card pop" style="--i:${i%6}" href="#course/${encodeURIComponent(c.id)}"><span class="chip">${esc(c.code)}</span><h3>${esc(c.name)}</h3><small>${esc(c.level)}</small></a>`,"No courses found.");
+}
+function showCourse(){
+ const id=location.hash.startsWith("#course/")?decodeURIComponent(location.hash.slice(8)):"";
+ const c=data.courses.find(x=>String(x.id)===id);
+ if(!c){$("#detail").innerHTML="";return}
+ const items=a=>(Array.isArray(a)?a:[]).map(x=>typeof x==="string"?`<li>${esc(x)}</li>`:`<li>${esc(x.title||x.filename)} ${link(x.url,"Open")}</li>`).join("")||"<li>Nothing added yet.</li>";
+ const files=data.uploads.filter(u=>u.course===c.code);
+ $("#detail").innerHTML=`<div class="card pop" style="margin-bottom:14px"><a class="chip" href="#courses">Close</a><h3>${esc(c.code)}: ${esc(c.name)}</h3><br><b>Outline</b><ul>${items(c.outline)}</ul><br><b>Materials</b><ul>${items([...(c.materials||[]),...files])}</ul></div>`;
+ $("#detail").scrollIntoView();
+}
+function drawQuestions(){
+ const q=$("#qsearch").value.trim().toLowerCase();
+ fill("#qlist",data.questions.filter(x=>`${x.title} ${x.body} ${x.course}`.toLowerCase().includes(q)),
+ x=>`<div class="row pop"><b>${esc(x.title)}</b><p>${esc(x.body)}</p><small>${esc(x.course)} · ${esc(x.author||"Anonymous")} ${date(x.created_at)}</small></div>`,"No questions yet.");
+}
+function draw(){
+ const {courses,assignments,projects,uploads,recommendations,contributors}=data;
+ fill("#peek",courses.slice(0,3),(c,i)=>card(i,`<span class="chip">${esc(c.code)}</span><h3>${esc(c.name)}</h3>`),"");
+ $("#qcourse").add(new Option("Choose a course",""));
+ courses.forEach(c=>$("#qcourse").add(new Option(`${c.code} · ${c.name}`,c.code)));
+ drawCourses();drawQuestions();showCourse();
+ const tests=assignments.filter(a=>a.due_date&&daysLeft(a.due_date)>=0).sort((a,b)=>day(a.due_date)-day(b.due_date));
+ fill("#testList",tests,(a,i)=>{const n=daysLeft(a.due_date),c=courses.find(x=>x.code===String(a.course).toUpperCase());
+  return card(i,`<span class="when ${n<=1?"soon":""}">${n===0?"Today":n===1?"Tomorrow":date(a.due_date)}</span><b>Test for ${esc(a.course)}</b><br><small>${esc(c?.name)} ${esc(a.description)}</small>`,"due")},"No test has been announced.");
+ const item=(x,i)=>card(i,`<h3>${esc(x.title||x.name)}</h3><small>${esc(x.description||x.contribution||x.role)}</small><br>${link(x.url||x.link||x.profile_url,"Open")}`);
+ fill("#projectGrid",projects,item,"No projects yet.");
+ fill("#uploadGrid",uploads,item,"No files uploaded yet.");
+ const isAnime=r=>/anime/i.test(r.category||"");
+ fill("#learnGrid",recommendations.filter(r=>!isAnime(r)),item,"Nothing added yet.");
+ const picks=recommendations.filter(isAnime);
+ fill("#animeGrid",picks.length?picks:anime,item,"");
+ fill("#peopleGrid",contributors,item,"No contributors added yet.");
+}
+async function load(){
+ const slow=setTimeout(()=>{$("#loader").classList.add("done");$("#status").textContent="Waking server…"},4000);
+ const [status,...results]=await Promise.allSettled(["status",...names].map(n=>api("/api/"+n)));
+ results.forEach((r,i)=>{if(r.status==="fulfilled"&&Array.isArray(r.value))data[names[i]]=r.value});
+ clearTimeout(slow);
+ data.courses=data.courses.filter(c=>c.level==="200 Level"); // only 200L for now
+ $("#loader").classList.add("done");
+ const failed=results.filter(r=>r.status==="rejected").length;
+ $("#status").textContent=failed?(failed===names.length?"Offline. Refresh to retry.":"Some data failed to load"):status.value?.storage?.persistent?"Connected · GitHub":"Connected · local only";
+ draw();
+}
+$("#search").oninput=drawCourses;$("#qsearch").oninput=drawQuestions;
+addEventListener("hashchange",showCourse);
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("pop");seen.unobserve(e.target)}}));
+document.querySelectorAll("section h2").forEach(h=>seen.observe(h));
+function confetti(){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const r=$("#send").getBoundingClientRect();
+ for(let i=0;i<36;i++){
+  const c=document.createElement("span");c.className="confetti";
+  c.style.cssText=`left:${r.left+r.width/2}px;top:${r.top}px;background:${["#1f5c3d","#b97a1e","#a33c2b","#7fb08f"][i%4]}`;
+  document.body.append(c);
+  const x=(Math.random()-.5)*260,y=-60-Math.random()*140;
+  c.animate([{transform:"none"},{transform:`translate(${x*.6}px,${y}px) rotate(200deg)`},{transform:`translate(${x}px,${y+260}px) rotate(540deg)`,opacity:0}],1200).onfinish=()=>c.remove();
+ }
+}
+$("#form").onsubmit=async e=>{
+ e.preventDefault();
+ const form=e.target,btn=$("#send"),say=t=>$("#feedback").textContent=t;
+ btn.disabled=true;btn.textContent="Posting…";say("");
+ try{
+  const created=await api("/api/questions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+  data.questions.unshift(created);confetti();form.reset();drawQuestions();say("Question posted.");
+ }catch(err){say("Not posted: "+err.message)}
+ btn.disabled=false;btn.textContent="Post question";
+};
+load();
+</script>
 </body>
 </html>
