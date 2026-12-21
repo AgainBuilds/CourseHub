@@ -18,11 +18,16 @@
 
     <section id="dashboard" hidden>
       <div class="dashboard-heading"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Admin dashboard</h1><p class="muted">Add, edit or remove public content. Changes are stored by the backend.</p></div><button class="btn secondary" id="logoutButton" type="button">Log out</button></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+        <button class="btn" type="button" id="addTest">+ Add test</button>
+        <button class="btn" type="button" id="addAnime">+ Add anime</button>
+        <button class="btn secondary" type="button" id="editProjects">Edit opportunities</button>
+      </div>
       <div class="admin-grid">
         <section class="panel records-panel">
           <div class="panel-heading"><div><h2>Content</h2><p class="muted">Choose a collection to manage.</p></div><button class="btn small" id="newRecordButton" type="button">+ New</button></div>
           <label class="field-label">Collection<select id="collectionSelect">
-            <option value="courses">Courses</option><option value="assignments">Tests</option><option value="projects">Projects</option><option value="questions">Questions</option><option value="recommendations">Recommendations</option><option value="contributors">Contributors</option><option value="uploads">Uploads</option>
+            <option value="courses">Courses</option><option value="assignments">Tests</option><option value="projects">Projects &amp; opportunities</option><option value="questions">Questions</option><option value="recommendations">Recommendations</option><option value="contributors">Contributors</option><option value="uploads">Uploads</option>
           </select></label>
           <div id="recordList" class="record-list"></div>
         </section>
@@ -48,6 +53,6 @@
       </section>
     </section>
   </main>
-  <script src="admin.js" defer></script>
+  <script src="admin.js?v=2" defer></script>
 </body>
 </html>
