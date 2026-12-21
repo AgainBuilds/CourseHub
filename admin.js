@@ -102,17 +102,9 @@
     ],
 
     assignments: [
-      { key: "title", label: "Assignment title", required: true },
-      { key: "course", label: "Course code", required: true },
-      {
-        key: "status",
-        label: "Status",
-        type: "select",
-        options: ["Open", "Pending", "Completed", "Closed"]
-      },
-      { key: "due_date", label: "Due date", placeholder: "YYYY-MM-DD" },
-      { key: "description", label: "Description", type: "textarea", full: true },
-      { key: "url", label: "External task link", type: "url", full: true }
+      { key: "course", label: "Course code", required: true, placeholder: "e.g. CSC 201" },
+      { key: "due_date", label: "Test date", type: "date", required: true },
+      { key: "description", label: "Note (optional)", type: "textarea", full: true }
     ],
 
     projects: [
@@ -218,12 +210,9 @@
       },
 
       assignments: {
-        title: "",
-        description: "",
         course: "",
-        status: "Open",
         due_date: "",
-        url: ""
+        description: ""
       },
 
       projects: {
@@ -260,6 +249,7 @@
 
   function titleFor(record) {
     return (
+      (record.due_date && `${record.course} test, ${record.due_date}`) ||
       record.title ||
       record.name ||
       record.code ||
