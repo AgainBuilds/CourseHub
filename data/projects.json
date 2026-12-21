@@ -1,10 +1,5 @@
 [
   {
-    "id": "project_resource_page",
-    "title": "Student resource page",
-    "description": "Organize useful learning links."
-  },
-  {
     "id": "project_task_tracker",
     "title": "Task tracker",
     "description": "Practise adding and completing tasks."
