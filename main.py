@@ -38,40 +38,26 @@ def make_id(prefix: str) -> str:
     return f"{prefix}_{uuid.uuid4().hex[:12]}"
 
 
-def _sample_courses() -> list[dict[str, Any]]:
+def _course_seed() -> list[dict[str, Any]]:
+    """Load the course catalogue from course.json in the repo root."""
+    path = BASE_DIR / "course.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        print("Campus Correct: could not read course.json; no seed courses loaded.")
+        return []
+    if not isinstance(data, list):
+        print("Campus Correct: course.json must contain a list of courses.")
+        return []
     return [
-        {"id":"csi211","code":"CSI 211","name":"Data Structures","level":"200 Level","semester":"First Semester","desc":"Organizing, storing and processing data.","outline":["Introduction to data structures","Algorithm analysis","Linear and non-linear structures"],"scheme":["Weeks 1–2: Introduction","Weeks 3–5: Arrays, stacks and queues","Weeks 6–8: Linked lists and trees"],"topics":["Introduction to Data Structures","Arrays and Strings","Stacks and Queues","Linked Lists"],"materials":["Course outline (PDF)","Course scheme (PDF)","Lecture notes"]},
-        {"id":"csi213","code":"CSI 213","name":"Database Systems","level":"200 Level","semester":"First Semester","desc":"Database design, queries and management.","outline":["Database concepts","Relational models","SQL and normalization"],"scheme":["Weeks 1–2: Fundamentals","Weeks 3–5: Relational modelling","Weeks 6–9: SQL"],"topics":["Database Fundamentals","Relational Model","SQL Basics","Normalization"],"materials":["Course outline (PDF)","SQL practice sheet"]},
-        {"id":"csi215","code":"CSI 215","name":"Computer Networks","level":"200 Level","semester":"Second Semester","desc":"Network communication and protocols.","outline":["Network fundamentals","Network models","Routing and protocols"],"scheme":["Weeks 1–2: Foundations","Weeks 3–5: OSI and TCP/IP","Weeks 6–8: Routing"],"topics":["Network Fundamentals","OSI Model","IP Addressing","Routing"],"materials":["Course outline (PDF)","Course scheme (PDF)"]},
-        {"id":"csi217","code":"CSI 217","name":"Web Technologies","level":"200 Level","semester":"Second Semester","desc":"The technologies behind the web.","outline":["Web architecture","HTML, CSS and JavaScript","HTTP and web services"],"scheme":["Weeks 1–2: Web foundations","Weeks 3–5: Frontend","Weeks 6–8: HTTP and APIs"],"topics":["How the Web Works","HTML and CSS","JavaScript","HTTP and APIs"],"materials":["Course outline (PDF)","Practice materials"]},
-        {"id":"csi311","code":"CSI 311","name":"Operating Systems","level":"300 Level","semester":"First Semester","desc":"Processes, memory and operating systems.","outline":["OS concepts","Process management","Memory management"],"scheme":["Weeks 1–3: OS fundamentals","Weeks 4–6: Processes","Weeks 7–9: Memory"],"topics":["OS Fundamentals","Process Management","Memory Management"],"materials":["Course outline (PDF)"]},
-        {"id":"csi313","code":"CSI 313","name":"Software Engineering","level":"300 Level","semester":"Second Semester","desc":"Methods for designing and building software.","outline":["Software processes","Requirements and design","Testing and maintenance"],"scheme":["Weeks 1–2: Processes","Weeks 3–5: Requirements","Weeks 6–9: Testing"],"topics":["Software Processes","Requirements","Software Design"],"materials":["Course outline (PDF)","Requirements template"]},
+        course for course in data
+        if isinstance(course, dict) and course.get("id") and course.get("code")
     ]
 
 
 def _seed() -> None:
-    courses = _sample_courses()
-    assignments = [
-        {"id":"assignment_data_structures","title":"Data Structures Exercise","description":"Practise arrays, stacks and queues.","course":"CSI 211","status":"Pending"},
-        {"id":"assignment_database","title":"Database Systems Practice","description":"Write queries using sample tables.","course":"CSI 213","status":"Open"},
-        {"id":"assignment_web","title":"Web Technologies Task","description":"Create a simple responsive page.","course":"CSI 217","status":"Pending"},
-    ]
-    projects = [
-        {"id":"project_resource_page","title":"Student resource page","description":"Organize useful learning links."},
-        {"id":"project_task_tracker","title":"Task tracker","description":"Practise adding and completing tasks."},
-        {"id":"project_open_source","title":"Open-source starter","description":"Explore beginner-friendly contributions."},
-    ]
-    seeds = {
-        "courses": courses,
-        "assignments": assignments,
-        "projects": projects,
-        "questions": [],
-        "recommendations": [],
-        "contributors": [],
-        "uploads": [],
-    }
-    for name, records in seeds.items():
-        store.seed_collection(name, records)
+    # Courses are seeded from course.json; every other collection starts empty.
+    store.seed_collection("courses", _course_seed())
 
 
 try:
@@ -83,7 +69,7 @@ except StorageError as exc:
 
 def _b64(data: bytes) -> str:
     import base64
-    return base64.urlsafe_b64encode(data).decode("ascii").rstrip("=")
+    return base64.urlsafe_b64encode(data).decode("ascii")
 
 
 def _unb64(value: str) -> bytes:
