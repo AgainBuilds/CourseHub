@@ -137,7 +137,14 @@
     "lh": 30,
     "ph": 45,
     "desc": "",
-    "outline": [],
+    "outline": [
+      "Introduction to the Internet (WWW), the World Wide Web and web development",
+      "WWW as a platform for interactive applications, content publishing and social services",
+      "The role of HTTP/HTTPS in the context of web applications",
+      "Roles and applications of web browsers and web servers",
+      "Interaction with web applications through forms and style sheets; document structure and document forms",
+      "Web development tools and frameworks"
+    ],
     "scheme": [],
     "topics": [],
     "materials": []
@@ -237,7 +244,20 @@
     "lh": 30,
     "ph": 0,
     "desc": "",
-    "outline": [],
+    "outline": [
+      "Basic concepts: cybersecurity, confidentiality, integrity, availability, authentication, access control, non-repudiation and fault-tolerance methodologies for implementing security",
+      "Security policies, best current practices, security testing and incident response",
+      "Risk management, disaster recovery and access control",
+      "Basic cryptography and software application vulnerability",
+      "Evolution of cyber attacks",
+      "Operating system mechanisms; intrusion detection systems; basic formal models of security; cryptography; steganography; network and distributed-system security; Denial of Service (DoS) and other attack strategies; worms and viruses; transfer of funds/values across networks; electronic voting; secure applications",
+      "Cybersecurity quality and guidelines",
+      "Government regulation of Information Technology; mandates on cyber state and cyber operators",
+      "Impact of cybersecurity on civil and military matters, including privacy, business and government applications; examination of network protocols, operating systems and distributed applications",
+      "Methods and metrics of cybersecurity preparedness policies, and countermeasures employed by organizations and agencies to prevent and detect incidents",
+      "Evolution of cybersecurity and national security strategies; requirements in the psychology of cyber attacks that call for primary tools and domestic response",
+      "Cybersecurity strategy involving the face of big risk; role of standards"
+    ],
     "scheme": [],
     "topics": [],
     "materials": []
