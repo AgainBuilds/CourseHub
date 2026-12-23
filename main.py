@@ -50,6 +50,7 @@ def _course_seed() -> list[dict[str, Any]]:
     Read the original course catalogue from course.json.
 
     Course codes are normalized to uppercase.
+    Existing outlines and materials are preserved.
     """
 
     path = BASE_DIR / "course.json"
@@ -75,6 +76,7 @@ def _course_seed() -> list[dict[str, Any]]:
             continue
 
         normalized = dict(course)
+        normalized["id"] = str(normalized["id"]).strip()
         normalized["code"] = str(normalized["code"]).strip().upper()
 
         courses.append(normalized)
@@ -82,48 +84,130 @@ def _course_seed() -> list[dict[str, Any]]:
     return courses
 
 
+def _merge_course_records(
+    seed: list[dict[str, Any]],
+    stored: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """
+    Merge the original catalogue with persistent course records.
+
+    Catalogue courses remain available even if the stored collection
+    is incomplete.
+
+    Stored values take priority, except empty academic content fields
+    fall back to the original catalogue.
+    """
+
+    stored_by_id = {
+        str(item.get("id", "")).strip(): item
+        for item in stored
+        if isinstance(item, dict) and item.get("id")
+    }
+
+    merged = []
+    seen = set()
+
+    academic_fields = (
+        "outline",
+        "scheme",
+        "topics",
+        "materials",
+    )
+
+    for course in seed:
+        course_id = str(course.get("id", "")).strip()
+
+        if not course_id:
+            continue
+
+        stored_course = stored_by_id.get(course_id, {})
+
+        record = {
+            **course,
+            **stored_course,
+        }
+
+        for field in academic_fields:
+            stored_value = stored_course.get(field)
+            seed_value = course.get(field)
+
+            if not stored_value and seed_value:
+                record[field] = seed_value
+
+        record["id"] = course_id
+        record["code"] = str(
+            record.get("code", "")
+        ).strip().upper()
+
+        merged.append(record)
+        seen.add(course_id)
+
+    # Preserve additional courses created through the admin panel.
+    for course in stored:
+        if not isinstance(course, dict):
+            continue
+
+        course_id = str(course.get("id", "")).strip()
+
+        if not course_id or course_id in seen:
+            continue
+
+        record = dict(course)
+        record["id"] = course_id
+        record["code"] = str(
+            record.get("code", "")
+        ).strip().upper()
+
+        merged.append(record)
+        seen.add(course_id)
+
+    return merged
+
+
 def get_courses() -> list[dict[str, Any]]:
     """
-    Get courses from persistent storage.
+    Return the complete course catalogue.
 
-    If the stored collection is empty, fall back to course.json.
-    If GitHub storage is unavailable, attempt the local catalogue.
+    The original course.json catalogue is merged with persistent
+    storage so an incomplete stored collection cannot hide courses.
+
+    If persistent storage is unavailable, use course.json.
     """
 
+    seed = _course_seed()
+
     try:
-        records = store.read_collection("courses")
+        stored = store.read_collection("courses")
 
-        if records:
-            return records
+        if not isinstance(stored, list):
+            stored = []
 
-        print(
-            "Campus Correct: stored courses collection is empty. "
-            "Using course.json catalogue."
-        )
-
-        return _course_seed()
+        return _merge_course_records(seed, stored)
 
     except StorageError as exc:
-        print(f"Campus Correct: course storage unavailable: {exc}")
+        print(
+            "Campus Correct: course storage unavailable: "
+            f"{exc}"
+        )
 
-        fallback = _course_seed()
-
-        if fallback:
-            return fallback
+        if seed:
+            return seed
 
         raise
 
 
 def _ensure_course_rows(rows: list[dict[str, Any]]) -> None:
     """
-    Restore catalogue records inside an empty collection before
-    an admin mutation is applied.
+    Ensure the admin mutation process starts with the complete
+    catalogue, not just whatever happens to be stored.
     """
 
-    if rows:
-        return
+    merged = _merge_course_records(
+        _course_seed(),
+        rows,
+    )
 
-    rows.extend(_course_seed())
+    rows[:] = merged
 
 
 def _seed() -> None:
@@ -302,7 +386,6 @@ def get_collection(collection: str):
 
     try:
 
-        # Special handling for courses.
         if collection == "courses":
             return get_courses()
 
