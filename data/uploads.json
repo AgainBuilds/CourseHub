@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "upload_3be84f79945f",
+    "title": "MTH201",
+    "description": "A deep, yet simple introduction to Calculus.",
+    "category": "MTH201 LEARNING MATERIAL",
+    "course": "",
+    "filename": "CALCULUS MADE EASY (1).pdf",
+    "content_type": "application/pdf",
+    "size": 1298365,
+    "storage_path": "uploads/upload_3be84f79945f-CALCULUS_MADE_EASY_1_.pdf",
+    "url": "/api/uploads/upload_3be84f79945f",
+    "created_at": "2026-12-23T07:24:01.591985+00:00"
+  }
+]
