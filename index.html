@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -170,7 +171,7 @@ async function load(){
  const [status,...results]=await Promise.allSettled(["status",...names].map(n=>api("/api/"+n)));
  results.forEach((r,i)=>{if(r.status==="fulfilled"&&Array.isArray(r.value))data[names[i]]=r.value});
  clearTimeout(slow);
- data.courses=data.courses.filter(c=>c.level==="200 Level"); // only 200L for now
+ // No level restriction: display courses from every level.
  $("#loader").classList.add("done");
  const failed=results.filter(r=>r.status==="rejected").length;
  $("#status").textContent=failed?(failed===names.length?"Offline. Refresh to retry.":"Some data failed to load"):status.value?.storage?.persistent?"Connected · GitHub":"Connected · local only";
